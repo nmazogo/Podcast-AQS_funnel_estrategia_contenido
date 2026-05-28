@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>¿Ahora qué sigue? — Estrategia de Contenido</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0F0F0F;
+    --surface: #1A1A1A;
+    --surface2: #242424;
+    --border: #2E2E2E;
+    --border2: #3A3A3A;
+    --text: #F0EDE8;
+    --text2: #A09B94;
+    --text3: #6B6560;
+
+    --tofu: #8B83E8;
+    --tofu-bg: #1E1C35;
+    --tofu-soft: #2A2650;
+
+    --mofu: #2EAF82;
+    --mofu-bg: #0F2420;
+    --mofu-soft: #163428;
+
+    --bofu: #D4922A;
+    --bofu-bg: #281E0A;
+    --bofu-soft: #352808;
+
+    --loyalty: #E06050;
+    --loyalty-bg: #2A100C;
+    --loyalty-soft: #3A1510;
+
+    --blue: #5B9BD5;
+    --blue-bg: #0E1E30;
+
+    --r: 14px;
+    --r-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding-bottom: 40px;
+  }
+
+  /* HEADER */
+  .header {
+    padding: 32px 20px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .header-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 8px;
+  }
+  .header-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    line-height: 1.2;
+    color: var(--text);
+  }
+  .header-title em {
+    font-style: italic;
+    color: var(--tofu);
+  }
+
+  /* NAV TABS */
+  .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-wrap::-webkit-scrollbar { display: none; }
+  .nav {
+    display: flex;
+    gap: 0;
+    width: max-content;
+  }
+  .nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 14px 16px;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text3);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .nav-btn.active { color: var(--text); border-bottom-color: var(--text); }
+  .nav-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* PANELS */
+  .panel { display: none; padding: 24px 20px; }
+  .panel.active { display: block; }
+
+  /* TYPOGRAPHY */
+  .section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 14px;
+    margin-top: 28px;
+  }
+  .section-label:first-child { margin-top: 0; }
+
+  h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  p { color: var(--text2); font-size: 14px; line-height: 1.65; }
+  ul { padding-left: 18px; }
+  li { color: var(--text2); font-size: 14px; line-height: 1.8; }
+  li strong { color: var(--text); font-weight: 500; }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+  .card-left {
+    border-left: 3px solid;
+    border-radius: 0 var(--r) var(--r) 0;
+    border-top: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* HIGHLIGHT BOX */
+  .highlight {
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-left: 3px solid var(--text3);
+    border-radius: 0 var(--r) var(--r) 0;
+    padding: 16px 18px;
+    margin-bottom: 20px;
+  }
+  .highlight p {
+    font-family: 'DM Serif Display', serif;
+    font-size: 16px;
+    color: var(--text);
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  /* INSIGHT BOX */
+  .insight {
+    background: var(--surface2);
+    border-radius: var(--r-sm);
+    padding: 14px 16px;
+    margin-top: 14px;
+  }
+  .insight-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 5px;
+  }
+  .insight-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 15px;
+    color: var(--text);
+    font-style: italic;
+    line-height: 1.45;
+  }
+
+  /* STEP ROWS */
+  .step-row {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 18px;
+  }
+  .step-num {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 600;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .step-content strong {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    display: block;
+    margin-bottom: 3px;
+  }
+  .step-content span {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.55;
+  }
+
+  /* FUNNEL BARS */
+  .funnel-row { margin-bottom: 20px; }
+  .funnel-bar-wrap { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .funnel-bar {
+    height: 44px;
+    border-radius: var(--r-sm);
+    display: flex; align-items: center;
+    padding: 0 16px;
+    flex: 1;
+  }
+  .funnel-bar-title { font-size: 12px; font-weight: 600; color: #fff; white-space: nowrap; }
+  .funnel-audience {
+    font-size: 11px;
+    color: var(--text3);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .funnel-desc {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.55;
+    padding-left: 2px;
+  }
+  .funnel-desc strong { color: var(--text); font-weight: 500; }
+
+  /* COLOR TAGS */
+  .ctag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+  .new-badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    background: var(--bofu-soft);
+    color: var(--bofu);
+    border: 1px solid var(--bofu);
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); margin: 24px 0; }
+
+  /* PROMPT CARDS */
+  .prompt-card {
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .prompt-card.open { border-color: var(--border2); }
+  .prompt-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px;
+    cursor: pointer;
+    background: var(--surface);
+    transition: background 0.15s;
+  }
+  .prompt-header:active { background: var(--surface2); }
+  .prompt-header-left { flex: 1; }
+  .prompt-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 7px;
+    line-height: 1.4;
+  }
+  .prompt-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+  .ptag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+  .ptag-format {
+    background: var(--surface2);
+    color: var(--text3);
+    border: 1px solid var(--border2);
+  }
+  .prompt-arrow {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 1px solid var(--border2);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: transform 0.25s, background 0.15s;
+    color: var(--text3);
+    font-size: 11px;
+  }
+  .prompt-card.open .prompt-arrow { transform: rotate(180deg); background: var(--surface2); }
+
+  .prompt-body {
+    display: none;
+    padding: 0 18px 18px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+  .prompt-card.open .prompt-body { display: block; }
+  .prompt-text {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm);
+    padding: 16px;
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.75;
+    white-space: pre-wrap;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .copy-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: var(--r-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text2);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+    -webkit-appearance: none;
+  }
+  .copy-btn:active { background: var(--border2); }
+  .copy-btn.copied {
+    background: var(--mofu-bg);
+    border-color: var(--mofu);
+    color: var(--mofu);
+  }
+  .prompt-note {
+    font-size: 12px;
+    color: var(--text3);
+    margin-top: 10px;
+    line-height: 1.5;
+    padding-left: 2px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-label">Estrategia de contenido</div>
+  <div class="header-title"><em>¿Ahora qué sigue?</em><br>Funnel de lanzamiento</div>
+</div>
+
+<div class="nav-wrap">
+  <div class="nav">
+    <button class="nav-btn active" onclick="show('vision', this)">
+      <span class="nav-dot" style="background:#888"></span>Visión
+    </button>
+    <button class="nav-btn" onclick="show('tofu', this)">
+      <span class="nav-dot" style="background:#8B83E8"></span>TOFU
+    </button>
+    <button class="nav-btn" onclick="show('mofu', this)">
+      <span class="nav-dot" style="background:#2EAF82"></span>MOFU
+    </button>
+    <button class="nav-btn" onclick="show('bofu', this)">
+      <span class="nav-dot" style="background:#D4922A"></span>BOFU
+    </button>
+    <button class="nav-btn" onclick="show('loyalty', this)">
+      <span class="nav-dot" style="background:#E06050"></span>Loyalty
+    </button>
+    <button class="nav-btn" onclick="show('metricas', this)">
+      <span class="nav-dot" style="background:#5B9BD5"></span>Métricas
+    </button>
+    <button class="nav-btn" onclick="show('prompts', this)">
+      <span class="nav-dot" style="background:#F0EDE8"></span>Prompts
+    </button>
+  </div>
+</div>
+
+<!-- VISION -->
+<div id="vision" class="panel active">
+  <div class="highlight">
+    <p>Un podcast no se compra. Se gana. El funnel no termina en "escuchar" — termina en "no puedo perdérmelo".</p>
+  </div>
+  <p style="color:#A09B94; font-size:14px; margin-bottom:24px; line-height:1.65">El contenido <strong style="color:#F0EDE8">es</strong> el funnel. Cada pieza puede ser TOFU, MOFU o BOFU dependiendo de cómo se construya y dónde se distribuya.</p>
+
+  <div class="section-label">El embudo del oyente</div>
+
+  <div class="funnel-row">
+    <div class="funnel-bar-wrap">
+      <div class="funnel-bar" style="background:#8B83E8">
+        <span class="funnel-bar-title">TOFU — Me interrumpió el scroll</span>
+      </div>
+      <span class="funnel-audience">Extraños</span>
+    </div>
+    <div class="funnel-desc"><strong>Gente que no te conoce.</strong> Están viendo otra cosa. Tu contenido tiene 2 segundos para hacer que paren. Si no paran, no existes.</div>
+  </div>
+
+  <div class="funnel-row">
+    <div class="funnel-bar-wrap">
+      <div class="funnel-bar" style="background:#2EAF82; width:80%">
+        <span class="funnel-bar-title">MOFU — Me está diciendo algo</span>
+      </div>
+      <span class="funnel-audience">Curiosos</span>
+    </div>
+    <div class="funnel-desc"><strong>Ya te vieron, pero necesitan más.</strong> Todavía no deciden si el podcast es para ellos. Acá les muestras de qué va y por qué vale su tiempo.</div>
+  </div>
+
+  <div class="funnel-row">
+    <div class="funnel-bar-wrap">
+      <div class="funnel-bar" style="background:#D4922A; width:58%">
+        <span class="funnel-bar-title">BOFU — Quiero escuchar</span>
+      </div>
+      <span class="funnel-audience">Oyentes</span>
+    </div>
+    <div class="funnel-desc"><strong>Ya quieren escucharlo, pero lo dejan para después.</strong> Ese después no existe. Hay que darles una razón tan buena que lo abran ahora.</div>
+  </div>
+
+  <div class="funnel-row">
+    <div class="funnel-bar-wrap">
+      <div class="funnel-bar" style="background:#E06050; width:36%">
+        <span class="funnel-bar-title">LOYALTY</span>
+      </div>
+      <span class="funnel-audience">Comunidad</span>
+    </div>
+    <div class="funnel-desc"><strong>Ya escucharon y volvieron.</strong> Estos comparten, comentan y traen nuevos oyentes solos. Son la base para monetizar con marcas.</div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="section-label">El enemigo en cada etapa</div>
+
+  <div class="step-row">
+    <div class="step-num" style="background:#2A2650; color:#8B83E8">T</div>
+    <div class="step-content"><strong>TOFU</strong><span>El scroll. Tienes 2 segundos para existir.</span></div>
+  </div>
+  <div class="step-row">
+    <div class="step-num" style="background:#0F2420; color:#2EAF82">M</div>
+    <div class="step-content"><strong>MOFU</strong><span>La duda. "¿Será para mí esto?" Hay que responderla sin que la pregunten.</span></div>
+  </div>
+  <div class="step-row">
+    <div class="step-num" style="background:#281E0A; color:#D4922A">B</div>
+    <div class="step-content"><strong>BOFU</strong><span>La fricción. "Lo escucho después." Ese después no existe.</span></div>
+  </div>
+  <div class="step-row">
+    <div class="step-num" style="background:#2A100C; color:#E06050">L</div>
+    <div class="step-content"><strong>LOYALTY</strong><span>El olvido. Si no hay razón para volver, no vuelven.</span></div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="section-label">Los 3 objetivos del funnel</div>
+  <div class="card">
+    <ul>
+      <li><strong>Comunidad:</strong> oyentes activos que comparten y traen nuevos</li>
+      <li><strong>Monetización:</strong> demostrar alcance y engagement a marcas patrocinadoras</li>
+      <li><strong>Posicionamiento de Rafael:</strong> cada episodio construye su marca personal</li>
+    </ul>
+  </div>
+</div>
+
+<!-- TOFU -->
+<div id="tofu" class="panel">
+  <span class="ctag" style="background:#2A2650; color:#8B83E8">TOFU — Top of Funnel</span>
+  <div class="card card-left" style="border-left-color:#8B83E8">
+    <h3>El objetivo: interrumpir el scroll con una verdad</h3>
+    <p>El usuario no sabe que existe el podcast. No está buscando uno. El contenido TOFU tiene que parecerse a lo que ya consume — pero golpear más fuerte.</p>
+    <div class="insight">
+      <div class="insight-label">Principio rector</div>
+      <div class="insight-text">"No te vendo un podcast. Te doy algo que ya necesitabas escuchar."</div>
+    </div>
+  </div>
+
+  <div class="section-label">Formatos TOFU</div>
+
+  <div class="step-row">
+    <div class="step-num" style="background:#2E2E2E; color:#6B6560; border: 1px solid #3A3A3A">0</div>
+    <div class="step-content">
+      <strong>Presentación del podcast — qué es y por qué existe <span class="new-badge">nuevo</span></strong>
+      <span>Una serie de 3 a 5 videos cortos donde Rafael cuenta en primera persona qué lo llevó a crear el podcast. No es un trailer institucional — es una historia personal. "Hubo un momento en mi vida en el que no sabía qué seguía. Y nadie me lo había contado." Este contenido va tanto en Spotify como en redes. Es el contenido más importante que hay que grabar antes que cualquier otro — define el tono, la voz y el porqué del podcast para siempre.</span>
+    </div>
+  </div>
+  <div class="step-row">
+    <div class="step-num" style="background:#2A2650; color:#8B83E8">1</div>
+    <div class="step-content"><strong>El clip de confesión</strong><span>El momento más crudo del invitado sin contexto ni intro. 15 a 30 seg. Sin logo al inicio. El gancho es la emoción, no la marca.</span></div>
+  </div>
+  <div class="step-row">
+    <div class="step-num" style="background:#2A2650; color:#8B83E8">2</div>
+    <div class="step-content"><strong>La pregunta que incomoda</strong><span>Texto en pantalla sobre fondo oscuro. "¿Cuándo fue la última vez que empezaste algo desde cero?" Pausa. Silencio. Corte.</span></div>
+  </div>
+  <div class="step-row">
+    <div class="step-num" style="background:#2A2650; color:#8B83E8">3</div>
+    <div class="step-content"><strong>El dato paradójico</strong><span>Una verdad contraintuitiva del episodio en texto y voz. "Moverse no siempre es ganar." Genera comentarios, shares y guardados.</span></div>
+  </div>
+  <div class="step-row">
+    <div class="step-num" style="background:#2A2650; color:#8B83E8">4</div>
+    <div class="step-content"><strong>Rafael habla del tema</strong><span>Sin mencionar el podcast. Solo la idea. El podcast aparece al final como "lo hablé más profundo acá".</span></div>
+  </div>
+
+  <div class="insight">
+    <div class="insight-label">Plataformas</div>
+    <div class="insight-text" style="font-style:normal; font-family:'DM Sans',sans-serif; font-size:13px; color:#A09B94">TikTok · Instagram Reels · YouTube Shorts · Spotify (video de canal) · X</div>
+  </div>
+</div>
+
+<!-- MOFU -->
+<div id="mofu" class="panel">
+  <span class="ctag" style="background:#0F2420; color:#2EAF82">MOFU — Middle of Funnel</span>
+  <div class="card card-left" style="border-left-color:#2EAF82">
+    <h3>El objetivo: que se identifiquen y quieran más</h3>
+    <p>Ya me vio en el scroll. Ahora necesita entender que esto es para él. El MOFU responde sin que pregunte: "¿Será para mí?"</p>
+    <div class="insight">
+      <div class="insight-label">Principio rector</div>
+      <div class="insight-text">"No te cuento de qué trata el podcast. Te hago sentir que ya lo conoces."</div>
+    </div>
+  </div>
+
+  <div class="section-label">Formatos MOFU</div>
+  <div class="step-row">
+    <div class="step-num" style="background:#0F2420; color:#2EAF82">1</div>
+    <div class="step-content"><strong>El mini-documental del invitado</strong><span>60 a 90 seg contando quién es, por qué su historia importa y qué aprendió. No es trailer — es el porqué de escucharlo.</span></div>
+  </div>
+  <div class="step-row">
+    <div class="step-num" style="background:#0F2420; color:#2EAF82">2</div>
+    <div class="step-content"><strong>El carrusel de aprendizajes</strong><span>"5 cosas que aprendí hablando con [invitado]." Último slide: "Lo hablamos completo en el episodio."</span></div>
+  </div>
+  <div class="step-row">
+    <div class="step-num" style="background:#0F2420; color:#2EAF82">3</div>
+    <div class="step-content"><strong>Rafael habla del episodio</strong><span>Rafael contando qué le dejó la conversación a él personalmente. La vulnerabilidad del host es lo más poderoso del MOFU.</span></div>
+  </div>
+  <div class="step-row">
+    <div class="step-num" style="background:#0F2420; color:#2EAF82">4</div>
+    <div class="step-content"><strong>El audiograma con cita</strong><span>La frase más poderosa del episodio con onda de audio animada. Ideal para LinkedIn y X.</span></div>
+  </div>
+  <div class="insight">
+    <div class="insight-label">Plataformas</div>
+    <div class="insight-text" style="font-style:normal; font-family:'DM Sans',sans-serif; font-size:13px; color:#A09B94">Instagram Feed · LinkedIn · YouTube · Spotify (descripción del episodio)</div>
+  </div>
+</div>
+
+<!-- BOFU -->
+<div id="bofu" class="panel">
+  <span class="ctag" style="background:#281E0A; color:#D4922A">BOFU — Bottom of Funnel</span>
+  <div class="card card-left" style="border-left-color:#D4922A">
+    <h3>El objetivo: eliminar el "lo escucho después"</h3>
+    <p>El usuario ya quiere escuchar — pero no lo hace ahora. El BOFU tiene una sola misión: crear urgencia sin presión.</p>
+    <div class="insight">
+      <div class="insight-label">Principio rector</div>
+      <div class="insight-text">"No te pido que me escuches. Te doy una razón tan buena que no puedes no hacerlo."</div>
+    </div>
+  </div>
+
+  <div class="section-label">Formatos BOFU</div>
+  <div class="step-row">
+    <div class="step-num" style="background:#281E0A; color:#D4922A">1</div>
+    <div class="step-content"><strong>El clip del momento bisagra</strong><span>El instante donde algo cambia — una confesión, un quiebre. Termina justo antes del desenlace. La única forma de saber cómo termina: escucharlo.</span></div>
+  </div>
+  <div class="step-row">
+    <div class="step-num" style="background:#281E0A; color:#D4922A">2</div>
+    <div class="step-content"><strong>Story con link directo</strong><span>"Ya está. 38 minutos que valen la pena." Link al episodio. Sin más explicación.</span></div>
+  </div>
+  <div class="step-row">
+    <div class="step-num" style="background:#281E0A; color:#D4922A">3</div>
+    <div class="step-content"><strong>La reseña social</strong><span>Repost de comentarios reales o del invitado compartiendo qué sintió al grabarlo.</span></div>
+  </div>
+  <div class="step-row">
+    <div class="step-num" style="background:#281E0A; color:#D4922A">4</div>
+    <div class="step-content"><strong>El recordatorio D+2</strong><span>"Por si no lo escuchaste — este es el momento que más me quedó." Clip diferente al del lanzamiento.</span></div>
+  </div>
+  <div class="insight">
+    <div class="insight-label">El CTA del BOFU</div>
+    <div class="insight-text">"¿Estás en un momento de cambio? Este episodio es para ti. Link en bio."</div>
+  </div>
+</div>
+
+<!-- LOYALTY -->
+<div id="loyalty" class="panel">
+  <span class="ctag" style="background:#2A100C; color:#E06050">LOYALTY — La capa que los demás olvidan</span>
+  <div class="card card-left" style="border-left-color:#E06050">
+    <h3>El objetivo: convertir oyentes en comunidad</h3>
+    <p>Un oyente escucha. Un miembro de comunidad defiende, comparte y trae a otros. Esta capa construye el caso para marcas y posiciona a Rafael.</p>
+    <div class="insight">
+      <div class="insight-label">Principio rector</div>
+      <div class="insight-text">"No construyes audiencia. Construyes pertenencia."</div>
+    </div>
+  </div>
+
+  <div class="section-label">Tácticas</div>
+  <div class="step-row">
+    <div class="step-num" style="background:#2A100C; color:#E06050">1</div>
+    <div class="step-content"><strong>La pregunta semanal</strong><span>"¿Y tú? ¿Cuándo fue tu momento de volver a empezar?" Rafael responde los primeros 10 comentarios — eso activa el algoritmo y la comunidad.</span></div>
+  </div>
+  <div class="step-row">
+    <div class="step-num" style="background:#2A100C; color:#E06050">2</div>
+    <div class="step-content"><strong>El episodio como espejo</strong><span>"¿Con qué parte de la historia de [invitado] te identificaste?" UGC orgánico — el oyente se convierte en promotor.</span></div>
+  </div>
+  <div class="step-row">
+    <div class="step-num" style="background:#2A100C; color:#E06050">3</div>
+    <div class="step-content"><strong>Invitar a proponer invitados</strong><span>"¿A quién quieres que invitemos? Alguien que se movió sin saber a dónde." Construye co-propiedad del podcast.</span></div>
+  </div>
+  <div class="step-row">
+    <div class="step-num" style="background:#2A100C; color:#E06050">4</div>
+    <div class="step-content"><strong>El detrás de cámaras</strong><span>Lo que Rafael sintió grabando. Lo que no salió al aire. Humaniza el podcast y da razón para seguir las redes además de Spotify.</span></div>
+  </div>
+</div>
+
+<!-- MÉTRICAS -->
+<div id="metricas" class="panel">
+  <div class="section-label">Qué medir en cada etapa</div>
+
+  <div class="card card-left" style="border-left-color:#8B83E8; margin-bottom:14px">
+    <span class="ctag" style="background:#2A2650; color:#8B83E8; margin-bottom:12px">TOFU</span>
+    <ul>
+      <li>Alcance e impresiones de Reels y TikToks</li>
+      <li>Retención a 3 segundos — el número más honesto</li>
+      <li>Nuevos seguidores por semana de lanzamiento</li>
+    </ul>
+  </div>
+
+  <div class="card card-left" style="border-left-color:#2EAF82; margin-bottom:14px">
+    <span class="ctag" style="background:#0F2420; color:#2EAF82; margin-bottom:12px">MOFU</span>
+    <ul>
+      <li>Saves y shares — señal de intención de volver</li>
+      <li>Comentarios con identificación personal</li>
+      <li>Clicks al link en bio</li>
+    </ul>
+  </div>
+
+  <div class="card card-left" style="border-left-color:#D4922A; margin-bottom:14px">
+    <span class="ctag" style="background:#281E0A; color:#D4922A; margin-bottom:12px">BOFU</span>
+    <ul>
+      <li>Reproducciones en Spotify y YouTube</li>
+      <li>Tasa de retención del episodio — cuánto escuchan</li>
+      <li>Seguidores nuevos en Spotify y YouTube por episodio</li>
+    </ul>
+  </div>
+
+  <div class="card card-left" style="border-left-color:#E06050; margin-bottom:24px">
+    <span class="ctag" style="background:#2A100C; color:#E06050; margin-bottom:12px">LOYALTY</span>
+    <ul>
+      <li>Oyentes recurrentes — los que escuchan 3 o más episodios</li>
+      <li>UGC generado por episodio</li>
+      <li>Menciones espontáneas del podcast en redes</li>
+    </ul>
+  </div>
+
+  <div class="highlight">
+    <p>La métrica que más importa para monetización: oyentes que terminan el episodio completo. Eso es lo que le interesa a una marca patrocinadora.</p>
+  </div>
+</div>
+
+<!-- PROMPTS -->
+<div id="prompts" class="panel">
+  <div class="highlight">
+    <p>Prompts listos para usar en Claude antes de grabar. Llena los campos en [corchetes] con la info del episodio.</p>
+  </div>
+
+  <!-- P0 -->
+  <div class="prompt-card" id="pc0">
+    <div class="prompt-header" onclick="togglePrompt('pc0')">
+      <div class="prompt-header-left">
+        <div class="prompt-title">Presentación del podcast — qué es y por qué existe <span class="new-badge">nuevo</span></div>
+        <div class="prompt-tags">
+          <span class="ptag" style="background:#2A2650; color:#8B83E8">TOFU</span>
+          <span class="ptag ptag-format">Serie 3–5 videos</span>
+          <span class="ptag ptag-format">Spotify · Redes</span>
+        </div>
+      </div>
+      <div class="prompt-arrow">▼</div>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text">Actúa como guionista de contenido especializado en lanzamiento de podcasts y construcción de marca personal para el host.
+
+Voy a crear una serie de videos donde Rafael, el creador y host del podcast "¿Ahora qué sigue?", cuenta en primera persona qué lo llevó a crearlo. Esta serie es el contenido fundacional del podcast — define su voz, su porqué y su promesa para siempre. Irá en Spotify como video de presentación del canal y en redes sociales como contenido de lanzamiento.
+
+Contexto del podcast:
+- Nombre: ¿Ahora qué sigue?
+- Concepto: historias reales de personas que no sabían hacia dónde seguir, pero se movieron igual
+- Alma del podcast: "A nadie le va a importar cuánto te tardaste. Solo van a ver que seguiste."
+- Host: Rafael Gutiérrez — [AGREGA AQUÍ 2–3 LÍNEAS DE SU HISTORIA PERSONAL CON ESTE TEMA]
+
+Crea una serie de 4 videos:
+
+VIDEO 1 — El origen personal (60–90 seg)
+Rafael cuenta el momento de su vida en que tampoco sabía qué seguía. Sin poses, sin solución perfecta. Solo el momento honesto. Termina con: "Por eso existe este podcast."
+
+VIDEO 2 — Para quién es (30–45 seg)
+Rafael describe al oyente ideal sin nombrarlo directamente. "Si alguna vez sentiste que todos avanzan menos tú…" Identificación inmediata. Sin CTA — solo pertenencia.
+
+VIDEO 3 — Cómo funciona el podcast (30 seg)
+Qué hace diferente a este podcast. No es un show de consejos. Es un show de historias reales. Una conversación por episodio. Una persona que ya estuvo ahí.
+
+VIDEO 4 — La promesa (20–30 seg)
+Lo que el oyente va a ganar. No información — evidencia. "Acá vas a ver que es posible." CTA final: seguir el canal en Spotify e Instagram.
+
+Reglas generales:
+- Rafael habla siempre en primera persona
+- Ningún video empieza con presentación ("Hola soy Rafael")
+- Tono inspirador y directo — sin frases de autoayuda genéricas
+- Incluye indicaciones de texto en pantalla donde aplique</div>
+      <button class="copy-btn" id="cb0" onclick="copyPrompt('cb0', 'pc0')">Copiar prompt</button>
+      <p class="prompt-note">Primer contenido a grabar el viernes — antes que cualquier clip de episodio. Define la identidad del podcast en todas las plataformas.</p>
+    </div>
+  </div>
+
+  <!-- P1 -->
+  <div class="prompt-card" id="pc1">
+    <div class="prompt-header" onclick="togglePrompt('pc1')">
+      <div class="prompt-header-left">
+        <div class="prompt-title">Reel TOFU — El clip de la pregunta</div>
+        <div class="prompt-tags">
+          <span class="ptag" style="background:#2A2650; color:#8B83E8">TOFU</span>
+          <span class="ptag ptag-format">Reel 15–30 seg</span>
+          <span class="ptag ptag-format">TikTok · Reels</span>
+        </div>
+      </div>
+      <div class="prompt-arrow">▼</div>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text">Actúa como director creativo de contenido para podcasts de alto impacto en Instagram y TikTok.
+
+Voy a grabar un Reel TOFU para el podcast "¿Ahora qué sigue?" — un podcast de historias reales de personas que se movieron sin saber hacia dónde, pero siguieron adelante.
+
+El episodio es con [NOMBRE DEL INVITADO], quien [UNA LÍNEA DE SU HISTORIA].
+
+Crea un guion para un Reel de máximo 25 segundos con esta estructura:
+- Hook (primeros 2 seg): una pregunta incómoda o verdad que para el scroll
+- Desarrollo (10–15 seg): una idea poderosa relacionada con la historia del invitado, sin revelar el episodio
+- Cierre (3–5 seg): una frase que deje con ganas de más, sin CTA explícito
+
+Reglas:
+- No menciones el podcast en los primeros 10 segundos
+- Habla en primera persona como si fuera Rafael, el host
+- Tono: inspirador, directo, sin frases de autoayuda genéricas
+- Incluye indicaciones de texto en pantalla y pausas donde aplique
+- El guion debe sentirse como algo que ya necesitaba escuchar, no como publicidad</div>
+      <button class="copy-btn" id="cb1" onclick="copyPrompt('cb1', 'pc1')">Copiar prompt</button>
+      <p class="prompt-note">Para grabar hablando a cámara o sobre B-roll del episodio.</p>
+    </div>
+  </div>
+
+  <!-- P2 -->
+  <div class="prompt-card" id="pc2">
+    <div class="prompt-header" onclick="togglePrompt('pc2')">
+      <div class="prompt-header-left">
+        <div class="prompt-title">Reel MOFU — Rafael habla del episodio</div>
+        <div class="prompt-tags">
+          <span class="ptag" style="background:#0F2420; color:#2EAF82">MOFU</span>
+          <span class="ptag ptag-format">Reel 45–60 seg</span>
+          <span class="ptag ptag-format">Instagram · YouTube Shorts</span>
+        </div>
+      </div>
+      <div class="prompt-arrow">▼</div>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text">Actúa como guionista de contenido para podcasts con enfoque en marca personal del host.
+
+Necesito un guion para un Reel de 45–60 segundos donde Rafael, el host del podcast "¿Ahora qué sigue?", habla en primera persona sobre lo que le dejó personalmente la conversación con [NOMBRE DEL INVITADO].
+
+Contexto del episodio:
+- Invitado: [NOMBRE]
+- Lo que vivió: [RESUMEN EN 2 LÍNEAS]
+- La frase o momento más poderoso del episodio: [FRASE O MOMENTO]
+- Lo que Rafael sintió o aprendió: [QUÉ LE DEJÓ A ÉL]
+
+Estructura del guion:
+1. Apertura personal — entra directo con lo que sintió, sin presentación
+2. Qué lo sorprendió de la conversación
+3. Una idea del episodio que lo hizo pensar diferente
+4. CTA suave: "Lo hablamos completo en el episodio — link en bio"
+
+Tono: cercano, vulnerable, sin poses. Rafael no da consejos — comparte lo que vivió.</div>
+      <button class="copy-btn" id="cb2" onclick="copyPrompt('cb2', 'pc2')">Copiar prompt</button>
+      <p class="prompt-note">El contenido que más construye marca personal de Rafael.</p>
+    </div>
+  </div>
+
+  <!-- P3 -->
+  <div class="prompt-card" id="pc3">
+    <div class="prompt-header" onclick="togglePrompt('pc3')">
+      <div class="prompt-header-left">
+        <div class="prompt-title">Reel BOFU — El momento bisagra</div>
+        <div class="prompt-tags">
+          <span class="ptag" style="background:#281E0A; color:#D4922A">BOFU</span>
+          <span class="ptag ptag-format">Reel 30–45 seg</span>
+          <span class="ptag ptag-format">Instagram · TikTok</span>
+        </div>
+      </div>
+      <div class="prompt-arrow">▼</div>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text">Actúa como editor creativo de podcasts especializado en convertir oyentes indecisos en oyentes activos.
+
+Necesito un guion para un Reel BOFU de 30–45 segundos. Este video se publica el día del lanzamiento del episodio. Su única misión: que quien lo vea abra Spotify o YouTube ahora, no después.
+
+Episodio: [NOMBRE DEL INVITADO] en "¿Ahora qué sigue?"
+El momento más fuerte del episodio: [DESCRIBE EL MOMENTO — una confesión, una decisión, un quiebre emocional]
+Duración del episodio: [X minutos]
+
+Estructura:
+1. Hook (2 seg): entra directo al momento más tenso, sin introducción
+2. Desarrollo (20–30 seg): cuenta el contexto justo para entender la situación — detente antes del desenlace
+3. Corte abrupto + texto en pantalla: "¿Qué hizo después? — Episodio completo en Spotify. Link en bio."
+
+Reglas:
+- No digas "escúchalo" antes del segundo 30
+- Genera intriga real, no clickbait vacío
+- El oyente debe sentir que necesita saber cómo termina</div>
+      <button class="copy-btn" id="cb3" onclick="copyPrompt('cb3', 'pc3')">Copiar prompt</button>
+      <p class="prompt-note">Grábalo el mismo día del lanzamiento — la urgencia tiene que sentirse real.</p>
+    </div>
+  </div>
+
+  <!-- P4 -->
+  <div class="prompt-card" id="pc4">
+    <div class="prompt-header" onclick="togglePrompt('pc4')">
+      <div class="prompt-header-left">
+        <div class="prompt-title">Historia BOFU — Link directo</div>
+        <div class="prompt-tags">
+          <span class="ptag" style="background:#281E0A; color:#D4922A">BOFU</span>
+          <span class="ptag ptag-format">Story</span>
+          <span class="ptag ptag-format">Instagram · WhatsApp</span>
+        </div>
+      </div>
+      <div class="prompt-arrow">▼</div>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text">Actúa como copywriter especializado en Instagram Stories con alta tasa de swipe-up.
+
+Crea 3 versiones de texto para una Story de lanzamiento del episodio de "¿Ahora qué sigue?" con [NOMBRE DEL INVITADO].
+
+Cada versión debe:
+- Tener máximo 15 palabras visibles en pantalla
+- Generar curiosidad o identificación inmediata
+- Terminar con una micro-acción clara
+
+Contexto:
+- Tema del episodio: [TEMA]
+- La frase más poderosa: [FRASE]
+- Duración: [X] minutos
+
+Versión A: basada en la frase del invitado
+Versión B: basada en una pregunta al oyente
+Versión C: basada en la duración y el valor del episodio
+
+Incluye para cada versión: el texto en pantalla, el color o tono visual sugerido y el texto del botón de link.</div>
+      <button class="copy-btn" id="cb4" onclick="copyPrompt('cb4', 'pc4')">Copiar prompt</button>
+      <p class="prompt-note">Publica las 3 versiones en días distintos — la que más respuesta tenga es tu formato ganador.</p>
+    </div>
+  </div>
+
+  <!-- P5 -->
+  <div class="prompt-card" id="pc5">
+    <div class="prompt-header" onclick="togglePrompt('pc5')">
+      <div class="prompt-header-left">
+        <div class="prompt-title">Carrusel MOFU — Aprendizajes del episodio</div>
+        <div class="prompt-tags">
+          <span class="ptag" style="background:#0F2420; color:#2EAF82">MOFU</span>
+          <span class="ptag ptag-format">Carrusel 5–7 slides</span>
+          <span class="ptag ptag-format">Instagram · LinkedIn</span>
+        </div>
+      </div>
+      <div class="prompt-arrow">▼</div>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text">Actúa como estratega de contenido para podcasts en Instagram y LinkedIn.
+
+Crea el copy completo de un carrusel de 6 slides para el episodio de "¿Ahora qué sigue?" con [NOMBRE DEL INVITADO].
+
+Contexto del episodio:
+- Invitado: [NOMBRE y qué hace]
+- Su historia resumida: [2–3 líneas]
+- 3 ideas poderosas que salieron en la conversación: [IDEA 1 / IDEA 2 / IDEA 3]
+
+Estructura de slides:
+- Slide 1 (portada): título que genere curiosidad + "desliza"
+- Slides 2–5: una idea por slide, explicada en máximo 3 líneas en lenguaje simple
+- Slide 6 (cierre): reflexión de Rafael + CTA al episodio completo
+
+Reglas:
+- Cada slide debe poder leerse en 5 segundos
+- Usa lenguaje conversacional, no de conferencia
+- El carrusel debe funcionar solo, sin necesidad de escuchar el episodio — pero debe dar ganas de hacerlo</div>
+      <button class="copy-btn" id="cb5" onclick="copyPrompt('cb5', 'pc5')">Copiar prompt</button>
+      <p class="prompt-note">El carrusel es el formato con más saves en Instagram — priorízalo en MOFU.</p>
+    </div>
+  </div>
+
+  <!-- P6 -->
+  <div class="prompt-card" id="pc6">
+    <div class="prompt-header" onclick="togglePrompt('pc6')">
+      <div class="prompt-header-left">
+        <div class="prompt-title">Post LOYALTY — La pregunta que activa comunidad</div>
+        <div class="prompt-tags">
+          <span class="ptag" style="background:#2A100C; color:#E06050">LOYALTY</span>
+          <span class="ptag ptag-format">Post único</span>
+          <span class="ptag ptag-format">Instagram · LinkedIn</span>
+        </div>
+      </div>
+      <div class="prompt-arrow">▼</div>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text">Actúa como community manager de un podcast con enfoque en crear conversación real entre oyentes.
+
+Crea un post de texto para Instagram y LinkedIn que publique Rafael 2 días después del lanzamiento del episodio con [NOMBRE DEL INVITADO].
+
+El objetivo: que los seguidores respondan con su propia historia — no que hablen del episodio, sino de ellos mismos.
+
+Contexto:
+- Tema central del episodio: [TEMA]
+- La pregunta que más resonó en la grabación: [PREGUNTA O MOMENTO]
+
+Estructura del post:
+1. Apertura: una frase del episodio que genere identificación (máx 2 líneas)
+2. Reflexión de Rafael: qué le hizo pensar eso en su propia vida (3–4 líneas)
+3. Pregunta abierta para la comunidad: simple, personal, fácil de responder
+4. Cierre: Rafael se compromete a responder los comentarios
+
+Tono: íntimo, sin poses, como un mensaje a un amigo cercano.</div>
+      <button class="copy-btn" id="cb6" onclick="copyPrompt('cb6', 'pc6')">Copiar prompt</button>
+      <p class="prompt-note">Rafael debe responder los primeros 10 comentarios — eso dispara el algoritmo y la comunidad.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="highlight">
+    <p>Para el viernes: graba primero la serie de presentación (Prompt 0), luego el TOFU y el BOFU del episodio 1. Con esos tres tienes el lanzamiento completo.</p>
+  </div>
+</div>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function togglePrompt(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+function copyPrompt(btnId, cardId) {
+  const text = document.querySelector('#' + cardId + ' .prompt-text').innerText;
+  const btn = document.getElementById(btnId);
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'Copiado';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'Copiar prompt'; btn.classList.remove('copied'); }, 2000);
+    });
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.textContent = 'Copiado';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copiar prompt'; btn.classList.remove('copied'); }, 2000);
+  }
+}
+</script>
+</body>
+</html>
